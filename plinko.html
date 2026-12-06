@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" href="assets/css/styles.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
+    <title>Plinko - Kyle Rust</title>
+
+    <style>
+        body {
+            font-family: "Roboto", sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f5f5f5;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+            background-color: #fcfcfc;
+            box-shadow: 0 3px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        nav h1 {
+            color: #4756df;
+            margin: 0;
+        }
+
+        nav h1 a {
+            color: #4756df;
+            text-decoration: none;
+        }
+
+        nav h1 a:hover {
+            color: #ff7235;
+        }
+
+        main {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+
+        .plinko-container {
+            max-width: 550px;
+            width: 100%;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            padding: 2rem;
+        }
+
+        .plinko-title {
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            color: #333;
+        }
+
+        .plinko-controls {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .plinko-input {
+            flex: 1;
+            min-width: 200px;
+            padding: 10px 15px;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .plinko-input:focus {
+            outline: none;
+            border-color: #3498db;
+        }
+
+        .plinko-btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-add { background-color: #2ecc71; color: white; }
+        .btn-add:hover { background-color: #27ae60; }
+
+        .btn-drop { background-color: #3498db; color: white; }
+        .btn-drop:hover { background-color: #2980b9; }
+        .btn-drop:disabled { background-color: #bdc3c7; cursor: not-allowed; }
+
+        .btn-reset { background-color: #e74c3c; color: white; }
+        .btn-reset:hover { background-color: #c0392b; }
+
+        .plinko-name-list {
+            background: white;
+            border-radius: 8px;
+            padding: 1rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .plinko-name-list h3 {
+            margin: 0 0 10px 0;
+            color: #333;
+        }
+
+        .plinko-name-list ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .plinko-name-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: #ecf0f1;
+            padding: 5px 12px;
+            border-radius: 20px;
+        }
+
+        .btn-remove {
+            background: none;
+            border: none;
+            color: #e74c3c;
+            cursor: pointer;
+            font-size: 1.2rem;
+            line-height: 1;
+            padding: 0;
+        }
+
+        .btn-remove:hover { color: #c0392b; }
+
+        .empty-message {
+            color: #7f8c8d;
+            font-style: italic;
+        }
+
+        .plinko-canvas-container {
+            background: #2c3e50;
+            border-radius: 8px;
+            padding: 0;
+            box-shadow: none;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 500px;
+            height: 500px;
+        }
+
+        #plinko-canvas {
+            background: #2c3e50;
+            border-radius: 4px;
+        }
+
+        .error-message {
+            color: #e74c3c;
+            font-size: 0.9rem;
+            margin-top: 5px;
+        }
+
+        nav a {
+            color: #4756df;
+            transition: 0.3s;
+        }
+        nav a:hover {
+            color: #ff7235;
+            border-bottom: 2px solid #ff7235;
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <h1><a href="index.html">Kyle Rust</a></h1>
+    </nav>
+
+    <main id="plinko">
+        <div class="plinko-container">
+            <h2 class="plinko-title">Plinko Game</h2>
+            
+            <div class="plinko-controls">
+                <input type="text" id="name-input" class="plinko-input" placeholder="Enter a name..." />
+                <button id="add-name-btn" class="plinko-btn btn-add">Add Name</button>
+                <button id="drop-btn" class="plinko-btn btn-drop" disabled>Drop Balls</button>
+                <button id="reset-btn" class="plinko-btn btn-reset">Reset</button>
+            </div>
+            
+            <div class="error-message" id="error-message"></div>
+            
+            <div class="plinko-name-list">
+                <h3>Names in the Game</h3>
+                <ul id="name-list">
+                    <li class="empty-message">No names added yet. Add some names above!</li>
+                </ul>
+            </div>
+            
+            <div class="plinko-canvas-container">
+                <canvas id="plinko-canvas" width="500" height="500"></canvas>
+            </div>
+        </div>
+    </main>
+
+    <script src="assets/js/plinko-game.js"></script>
+    <script src="assets/js/app.js"></script>
+
+    <script
+        type="module"
+        src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"
+    ></script>
+    <script
+        nomodule
+        src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"
+    ></script>
+</body>
+</html>
