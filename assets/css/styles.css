@@ -121,3 +121,130 @@ nav ul {
 nav ul li {
   font-weight: var(--bold-font);
 }
+/* Plinko Game Styles */
+#plinko {
+    padding: 2rem;
+    background-color: #f5f5f5;
+    min-height: 600px;
+}
+
+.plinko-container {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.plinko-title {
+    text-align: center;
+    font-size: 2rem;
+    margin-bottom: 1.5rem;
+    color: #333;
+}
+
+.plinko-controls {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+}
+
+.plinko-input {
+    flex: 1;
+    min-width: 200px;
+    padding: 10px 15px;
+    border: 2px solid #ddd;
+    border-radius: 5px;
+    font-size: 1rem;
+    transition: border-color 0.3s;
+}
+
+.plinko-input:focus {
+    outline: none;
+    border-color: #3498db;
+}
+
+.plinko-btn {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.btn-add { background-color: #2ecc71; color: white; }
+.btn-add:hover { background-color: #27ae60; }
+
+.btn-drop { background-color: #3498db; color: white; }
+.btn-drop:hover { background-color: #2980b9; }
+.btn-drop:disabled { background-color: #bdc3c7; cursor: not-allowed; }
+
+.btn-reset { background-color: #e74c3c; color: white; }
+.btn-reset:hover { background-color: #c0392b; }
+
+.plinko-name-list {
+    background: white;
+    border-radius: 8px;
+    padding: 1rem;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.plinko-name-list h3 {
+    margin: 0 0 10px 0;
+    color: #333;
+}
+
+.plinko-name-list ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.plinko-name-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #ecf0f1;
+    padding: 5px 12px;
+    border-radius: 20px;
+}
+
+.btn-remove {
+    background: none;
+    border: none;
+    color: #e74c3c;
+    cursor: pointer;
+    font-size: 1.2rem;
+    line-height: 1;
+    padding: 0;
+}
+
+.btn-remove:hover { color: #c0392b; }
+
+.empty-message {
+    color: #7f8c8d;
+    font-style: italic;
+}
+
+.plinko-canvas-container {
+    background: white;
+    border-radius: 8px;
+    padding: 1rem;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+#plinko-canvas {
+    display: block;
+    margin: 0 auto;
+    background: #2c3e50;
+    border-radius: 4px;
+}
+
+.error-message {
+    color: #e74c3c;
+    font-size: 0.9rem;
+    margin-top: 5px;
+}
