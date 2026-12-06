@@ -29,7 +29,11 @@ class PlinkoGame {
     
     generatePegs() {
         const { pegRows, pegCols, pegSpacing } = this.config;
-        const offsetX = (this.canvas.width - (pegCols - 1) * pegSpacing) / 2;
+        const boardWidth = this.canvas.width;
+        const boardHeight = this.canvas.height;
+        const totalHeightUsed = (pegRows - 1) * pegSpacing + 80;
+        const offsetY = (boardHeight - totalHeightUsed) / 2 + 40;
+        const offsetX = (boardWidth - (pegCols - 1) * pegSpacing) / 2;
         
         for (let row = 0; row < pegRows; row++) {
             const colsInRow = pegCols - row;
@@ -38,10 +42,22 @@ class PlinkoGame {
             for (let col = 0; col < colsInRow; col++) {
                 this.pegs.push({
                     x: rowOffset + col * pegSpacing,
-                    y: 80 + row * pegSpacing,
+                    y: offsetY + row * pegSpacing,
                     radius: this.config.pegRadius
                 });
             }
+        }
+    }
+    
+    constrainBall(ball) {
+        const margin = ball.radius + 2;
+        
+        if (ball.x < margin) {
+            ball.x = margin;
+            ball.vx = Math.abs(ball.vx) * 0.5;
+        } else if (ball.x > this.canvas.width - margin) {
+            ball.x = this.canvas.width - margin;
+            ball.vx = -Math.abs(ball.vx) * 0.5;
         }
     }
     
@@ -102,6 +118,8 @@ class PlinkoGame {
             ball.x += ball.vx;
             ball.y += ball.vy;
             
+            this.constrainBall(ball);
+            
             this.pegs.forEach(peg => {
                 this.checkPegCollision(ball, peg);
             });
@@ -114,9 +132,7 @@ class PlinkoGame {
                 ball.isActive = false;
             }
             
-            if (ball.y > this.canvas.height + 50 || 
-                ball.x < -50 || 
-                ball.x > this.canvas.width + 50) {
+            if (ball.y > this.canvas.height + 50) {
                 ball.isActive = false;
             }
         });
